@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Resultado - Mapa Numerológico | Shine Your Life</title>
+    <style>
+        /* RESET E CONFIGURAÇÕES GLOBAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #8A2BE2, #4B0082);
+            color: white;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            padding: 0 15px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* BADGE DE VERSÃO */
+        .version-badge {
+            background: #FF69B4;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* RESULTADO CONTAINER */
+        .result-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .user-greeting {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .user-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #FF69B4;
+            margin-bottom: 5px;
+        }
+
+        .user-subtitle {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        /* CARDS DE RESULTADO */
+        .result-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #FF69B4;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            font-size: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .card-content {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        .highlight {
+            color: #FF69B4;
+            font-weight: bold;
+        }
+
+        /* CONTEÚDO BLOQUEADO */
+        .locked-content {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+            border: 2px dashed #FF69B4;
+        }
+
+        .locked-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            opacity: 0.7;
+        }
+
+        .locked-text {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+
+        /* NUMERO PRINCIPAL */
+        .main-number {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .number-circle {
+            width: 80px;
+            height: 80px;
+            background: #FF69B4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 0 auto 10px;
+        }
+
+        .number-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .number-subtitle {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        /* GATILHO CONVERSÃO */
+        .conversion-trigger {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px dashed #FF69B4;
+            border-radius: 15px;
+            padding: 25px 20px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .trigger-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #FF69B4;
+        }
+
+        .trigger-list {
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .trigger-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 12px 0;
+            font-size: 14px;
+        }
+
+        .trigger-icon {
+            color: #FF69B4;
+            font-size: 16px;
+        }
+
+        /* BOTÕES */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #FF69B4;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #ff4da6;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #8A2BE2;
+        }
+
+        /* OFERTA ESPECIAL */
+        .special-offer {
+            background: linear-gradient(135deg, #FF69B4, #ff4da6);
+            border-radius: 15px;
+            padding: 25px 20px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .offer-price {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .offer-old-price {
+            text-decoration: line-through;
+            opacity: 0.7;
+            font-size: 18px;
+        }
+
+        .offer-timer {
+            font-size: 14px;
+            margin: 15px 0;
+            opacity: 0.9;
+        }
+
+        /* GARANTIA */
+        .guarantee {
+            text-align: center;
+            margin: 20px 0;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 500px;
+            }
+            
+            .result-container {
+                padding: 35px 30px;
+            }
+            
+            .user-name {
+                font-size: 28px;
+            }
+            
+            .number-circle {
+                width: 100px;
+                height: 100px;
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">🔮 Mapa Numerológico</a>
+                <div style="font-size: 14px; opacity: 0.8;">Seu Resultado</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- RESULTADO CONTAINER -->
+    <div class="container">
+        <div class="result-container">
+            <!-- Badge de Versão -->
+            <div style="text-align: center; margin-bottom: 15px;">
+                <div class="version-badge" id="versionBadge">VERSÃO GRATUITA</div>
+            </div>
+
+            <!-- Saudação Personalizada -->
+            <div class="user-greeting">
+                <div class="user-name" id="userName">Carregando...</div>
+                <div class="user-subtitle">Seu mapa numerológico personalizado está pronto!</div>
+            </div>
+
+            <!-- Número Principal -->
+            <div class="main-number">
+                <div class="number-circle" id="mainNumber">5</div>
+                <div class="number-title" id="numberTitle">O LIVRE</div>
+                <div class="number-subtitle">Seu Número do Caminho de Vida</div>
+            </div>
+
+            <!-- CONTEÚDO GRATUITO -->
+            <div id="freeContent">
+                <!-- Insights Baseados no Quiz -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <div class="card-icon">💫</div>
+                        <div class="card-title">Descobertas do Seu Quiz</div>
+                    </div>
+                    <div class="card-content">
+                        Baseado nas suas respostas, identificamos que você tem uma <span class="highlight">energia única de adaptação</span>. 
+                        Suas escolhas mostram que valoriza tanto <span class="highlight">liberdade</span> quanto <span class="highlight">estabilidade emocional</span>, 
+                        criando um perfil equilibrado entre aventura e segurança.
+                    </div>
+                </div>
+
+                <!-- Talento Específico -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <div class="card-icon">⭐</div>
+                        <div class="card-title">Seu Talento Oculto</div>
+                    </div>
+                    <div class="card-content">
+                        Sua combinação numerológica revela <span class="highlight">grande habilidade em comunicação</span> em ambientes dinâmicos. 
+                        Você tem o dom natural de <span class="highlight">conectar pessoas e ideias</span>, especialmente em situações que exigem 
+                        adaptação rápida e pensamento criativo.
+                    </div>
+                </div>
+
+                <!-- Momento Atual -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <div class="card-icon">📅</div>
+                        <div class="card-title">Seu Momento Atual</div>
+                    </div>
+                    <div class="card-content">
+                        Este é um período de <span class="highlight">expansão e novas oportunidades</span>. Seu ano pessoal indica que 
+                        <span class="highlight">conexões sociais</span> serão especialmente importantes nos próximos 3 meses. 
+                        Momento ideal para <span class="highlight">networking e projetos colaborativos</span>.
+                    </div>
+                </div>
+
+                <!-- CONTEÚDO BLOQUEADO -->
+                <div class="locked-content">
+                    <div class="locked-icon">🔒</div>
+                    <div class="locked-text">
+                        <strong>Conteúdo Exclusivo Bloqueado</strong><br>
+                        Esta é apenas uma prévia do seu potencial completo!
+                    </div>
+                </div>
+
+                <!-- Gatilho de Conversão -->
+                <div class="conversion-trigger">
+                    <div class="trigger-title">⚠️ ATENÇÃO: Isso é Apenas 20% do Seu Potencial!</div>
+                    <div class="card-content">
+                        Seu relatório completo revela informações muito mais específicas e transformadoras:
+                    </div>
+                    
+                    <div class="trigger-list">
+                        <div class="trigger-item">
+                            <span class="trigger-icon">🔍</span>
+                            <span><span class="highlight">Análise profunda</span> dos seus 5 talentos naturais</span>
+                        </div>
+                        <div class="trigger-item">
+                            <span class="trigger-icon">📈</span>
+                            <span><span class="highlight">Previsão detalhada</span> para os próximos 6 meses</span>
+                        </div>
+                        <div class="trigger-item">
+                            <span class="trigger-icon">💑</span>
+                            <span><span class="highlight">Compatibilidade completa</span> em relacionamentos</span>
+                        </div>
+                        <div class="trigger-item">
+                            <span class="trigger-icon">🎯</span>
+                            <span><span class="highlight">Plano de ação</span> personalizado com exercícios</span>
+                        </div>
+                        <div class="trigger-item">
+                            <span class="trigger-icon">💰</span>
+                            <span><span class="highlight">Ciclos de abundância</span> e oportunidades financeiras</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oferta Especial -->
+                <div class="special-offer">
+                    <div style="font-size: 18px; font-weight: bold;">OFERTA ESPECIAL DE LANÇAMENTO</div>
+                    <div class="offer-price">R$ 6,00</div>
+                    <div class="offer-old-price">de R$ 47,00</div>
+                    <div class="offer-timer">⏰ Esta oferta expira em <span id="timer">30:00</span></div>
+                    
+                    <a href="checkout.html" class="btn" style="background: white; color: #FF69B4; font-size: 18px;">
+                        🚀 QUERO MEU RELATÓRIO COMPLETO!
+                    </a>
+                    
+                    <div style="font-size: 12px; margin-top: 10px; opacity: 0.9;">
+                        🔒 Pagamento 100% seguro • 📧 Entrega imediata
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTEÚDO COMPLETO (aparece só se pagou) -->
+            <div id="fullContent" style="display: none;">
+                <!-- Conteúdo Premium 1 -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔮</div>
+                        <div class="card-title">Análise Profunda dos 5 Talentos</div>
+                    </div>
+                    <div class="card-content">
+                        <strong>1. Talento de Liderança Natural:</strong> Sua energia de número 5 combinada com suas respostas mostra capacidade de inspirar grupos.<br><br>
+                        <strong>2. Habilidade Emocional:</strong> Grande sensibilidade para entender necessidades alheias.<br><br>
+                        <strong>3. Comunicação Estratégica:</strong> Dom para articular ideias complexas de forma simples.<br><br>
+                        <strong>4. Adaptabilidade:</strong> Excelente em ambientes em constante mudança.<br><br>
+                        <strong>5. Visão de Futuro:</strong> Capacidade única de antever tendências.
+                    </div>
+                </div>
+
+                <!-- Conteúdo Premium 2 -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <div class="card-icon">📊</div>
+                        <div class="card-title">Previsão Detalhada - Próximos 6 Meses</div>
+                    </div>
+                    <div class="card-content">
+                        <strong>Meses 1-2:</strong> Período de novas conexões profissionais. Oportunidades em networking.<br><br>
+                        <strong>Meses 3-4:</strong> Expansão criativa e projetos colaborativos. Momento ideal para parcerias.<br><br>
+                        <strong>Meses 5-6:</strong> Consolidação e reconhecimento. Colheita dos esforços anteriores.
+                    </div>
+                </div>
+
+                <!-- Conteúdo Premium 3 -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <div class="card-icon">💞</div>
+                        <div class="card-title">Compatibilidade em Relacionamentos</div>
+                    </div>
+                    <div class="card-content">
+                        <strong>Melhor compatibilidade:</strong> Números 1, 3 e 7 - complementam sua energia de liberdade.<br><br>
+                        <strong>Desafios:</strong> Números 4 e 8 - podem criar atritos por diferenças de ritmo.<br><br>
+                        <strong>Oportunidades:</strong> Relacionamentos com números 2 e 6 trazem equilíbrio emocional.
+                    </div>
+                </div>
+
+                <!-- Conteúdo Premium 4 -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <div class="card-icon">🎯</div>
+                        <div class="card-title">Plano de Ação Personalizado</div>
+                    </div>
+                    <div class="card-content">
+                        <strong>Exercício Semanal:</strong> Meditação de 10 minutos focando em novas oportunidades.<br><br>
+                        <strong>Ação do Mês:</strong> Participar de 2 eventos de networking.<br><br>
+                        <strong>Meta Trimestral:</strong> Desenvolver uma nova habilidade criativa.
+                    </div>
+                </div>
+
+                <!-- Botão de Voltar -->
+                <a href="index.html" class="btn btn-secondary">
+                    ↩️ Voltar para o Início
+                </a>
+            </div>
+
+            <!-- Garantia -->
+            <div class="guarantee">
+                💎 <strong>Garantia de 7 dias</strong> ou seu dinheiro de volta
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sistema de verificação de pagamento
+        function verificarPagamento() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const paid = urlParams.get('paid');
+            
+            if (paid === 'true') {
+                // Usuário pagou - mostrar conteúdo completo
+                document.getElementById('versionBadge').textContent = 'VERSÃO COMPLETA';
+                document.getElementById('versionBadge').style.background = '#10B981';
+                document.getElementById('freeContent').style.display = 'none';
+                document.getElementById('fullContent').style.display = 'block';
+                return true;
+            }
+            return false;
+        }
+
+        // Sistema de cálculo numerológico (mantido do seu código)
+        function calcularNumerologia(dataNascimento, nome, respostas) {
+            const numerosData = dataNascimento.replace(/\D/g, '');
+            let somaData = numerosData.split('').reduce((a, b) => parseInt(a) + parseInt(b), 0);
+            
+            while (somaData > 9 && ![11, 22, 33].includes(somaData)) {
+                somaData = somaData.toString().split('').reduce((a, b) => parseInt(a) + parseInt(b), 0);
+            }
+            
+            const caminhoVida = somaData;
+            const analiseRespostas = analisarPadroesRespostas(respostas);
+            
+            return {
+                caminhoVida: caminhoVida,
+                perfilBase: interpretarNumero(caminhoVida),
+                personalizacao: analiseRespostas,
+                combinacao: combinarNumerologiaComRespostas(caminhoVida, analiseRespostas)
+            };
+        }
+
+        function analisarPadroesRespostas(respostas) {
+            const padroes = {
+                lideranca: 0,
+                harmonia: 0,
+                criatividade: 0,
+                estabilidade: 0,
+                aventura: 0,
+                espiritualidade: 0
+            };
+
+            respostas.forEach((resposta, index) => {
+                switch(index) {
+                    case 0:
+                        if (resposta === 0) padroes.lideranca += 2;
+                        if (resposta === 1) padroes.aventura += 2;
+                        if (resposta === 2) padroes.harmonia += 2;
+                        if (resposta === 3) padroes.estabilidade += 2;
+                        break;
+                    case 1:
+                        if (resposta === 0) padroes.aventura += 2;
+                        if (resposta === 1) padroes.harmonia += 2;
+                        if (resposta === 2) padroes.estabilidade += 2;
+                        if (resposta === 3) padroes.criatividade += 2;
+                        break;
+                    case 2:
+                        if (resposta === 0) padroes.lideranca += 2;
+                        if (resposta === 1) padroes.harmonia += 2;
+                        if (resposta === 2) padroes.criatividade += 2;
+                        if (resposta === 3) padroes.estabilidade += 2;
+                        break;
+                }
+            });
+
+            return padroes;
+        }
+
+        function interpretarNumero(numero) {
+            const interpretacoes = {
+                1: { titulo: "O LÍDER", cor: "#FF6B6B" },
+                2: { titulo: "O DIPLOMATA", cor: "#4ECDC4" },
+                3: { titulo: "O COMUNICADOR", cor: "#FFD93D" },
+                4: { titulo: "O CONSTRUTOR", cor: "#6BCF7F" },
+                5: { titulo: "O LIVRE", cor: "#FF69B4" },
+                6: { titulo: "O CUIDADOR", cor: "#A78BFA" },
+                7: { titulo: "O SÁBIO", cor: "#4D8AF0" },
+                8: { titulo: "O PODEROSO", cor: "#FF9F43" },
+                9: { titulo: "O HUMANITÁRIO", cor: "#10B981" },
+                11: { titulo: "O ILUMINADO", cor: "#8B5CF6" },
+                22: { titulo: "O MESTRE CONSTRUTOR", cor: "#06B6D4" },
+                33: { titulo: "O MESTRE PROFESSOR", cor: "#F59E0B" }
+            };
+
+            return interpretacoes[numero] || interpretacoes[5];
+        }
+
+        function combinarNumerologiaComRespostas(numero, analise) {
+            let insights = [];
+            
+            if (numero === 5 && analise.aventura > 3) {
+                insights.push("sua energia de liberdade é muito forte");
+                insights.push("excelente adaptabilidade a mudanças");
+            }
+            
+            if (analise.harmonia > 2) {
+                insights.push("grande capacidade de mediação");
+            }
+            
+            if (analise.criatividade > 2) {
+                insights.push("talento natural para soluções inovadoras");
+            }
+            
+            return insights;
+        }
+
+        // Timer de oferta
+        function startTimer(duration) {
+            let timer = duration * 60;
+            const display = document.getElementById('timer');
+            
+            const interval = setInterval(() => {
+                const minutes = Math.floor(timer / 60);
+                const seconds = timer % 60;
+                
+                display.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (--timer < 0) {
+                    clearInterval(interval);
+                    display.textContent = "OFERTA EXPIRADA";
+                    document.querySelector('.special-offer').style.opacity = '0.7';
+                }
+            }, 1000);
+        }
+
+        // Carregar dados do quiz e gerar resultado
+        document.addEventListener('DOMContentLoaded', function() {
+            // Primeiro verifica se o usuário pagou
+            const usuarioPagou = verificarPagamento();
+            
+            const quizData = JSON.parse(localStorage.getItem('numerologyQuizData'));
+            
+            if (!quizData && !usuarioPagou) {
+                window.location.href = 'quiz.html';
+                return;
+            }
+
+            if (quizData) {
+                document.getElementById('userName').textContent = quizData.userData.name;
+                
+                const resultado = calcularNumerologia(
+                    quizData.userData.birthdate,
+                    quizData.userData.name,
+                    quizData.answers
+                );
+
+                document.getElementById('mainNumber').textContent = resultado.caminhoVida;
+                document.getElementById('numberTitle').textContent = resultado.perfilBase.titulo;
+                
+                const numberCircle = document.querySelector('.number-circle');
+                numberCircle.style.background = resultado.perfilBase.cor;
+            }
+
+            // Só inicia timer se for versão gratuita
+            if (!usuarioPagou) {
+                startTimer(30);
+            }
+        });
+    </script>
+</body>
+</html>

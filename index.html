@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Numerológico - Descubra Seu Destino</title>
+    <style>
+        /* RESET E CONFIGURAÇÕES GLOBAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #8A2BE2, #4B0082);
+            color: white;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            padding: 0 15px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* HEADER SIMPLES */
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 100px 0 40px;
+            text-align: center;
+        }
+
+        .badge {
+            background: #FF69B4;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .highlight {
+            color: #FF69B4;
+        }
+
+        .hero-text {
+            font-size: 16px;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        /* BOTÕES */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            margin: 10px 0;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #FF69B4;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 15px 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 20px;
+            font-weight: bold;
+            color: #FF69B4;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* FEATURES */
+        .features {
+            margin: 40px 0;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 20px;
+            border-radius: 20px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            font-size: 16px;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            margin: 40px 0;
+        }
+
+        .testimonials h2 {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 25px;
+        }
+
+        .testimonial {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #FF69B4;
+            font-size: 14px;
+        }
+
+        /* FAQ - TOTALMENTE REFEITO */
+        .faq-section {
+            margin: 40px 0;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 25px;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 10px 0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 18px 20px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 200px;
+        }
+
+        .faq-question span {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question span {
+            transform: rotate(180deg);
+        }
+
+        /* FINAL CTA */
+        .final-cta {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .final-cta h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .final-cta p {
+            font-size: 16px;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        /* FOOTER */
+        footer {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .footer-logo {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        .footer-disclaimer {
+            opacity: 0.6;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        /* MEDIA QUERIES PARA TELAS MAIORES */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 700px;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .features {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+            
+            .testimonials-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 20px;
+            }
+            
+            .btn {
+                width: auto;
+                display: inline-block;
+                margin: 0 10px;
+            }
+            
+            .footer-links {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 1000px;
+            }
+            
+            .features {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">🔮 Mapa Numerológico</a>
+            <a href="#como-funciona" class="nav-btn">Como Funciona</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge">TESTE GRATUITO + RELATÓRIO COMPLETO</div>
+            <h1>Descubra o <span class="highlight">Poder dos Números</span> na Sua Jornada</h1>
+            <p class="hero-text">Seu mapa numerológico pessoal revela talentos ocultos, desafios transformadores e oportunidades únicas.</p>
+            
+            <a href="quiz.html" class="btn btn-primary">🎯 FAZER MEU MAPA GRATUITO</a>
+            <a href="#como-funciona" class="btn btn-secondary">📖 SABER MAIS</a>
+
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">2.847+</span>
+                    <span class="stat-label">Mapas Realizados</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">96%</span>
+                    <span class="stat-label">Precisão Confirmada</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">5min</span>
+                    <span class="stat-label">Teste Rápido</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">R$ 6,00</span>
+                    <span class="stat-label">Relatório Completo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="container">
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🔮</div>
+                <h3>Análise Profunda</h3>
+                <p>Revele seus talentos naturais e missão de vida através da numerologia.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">✨</div>
+                <h3>100% Personalizado</h3>
+                <p>Mapa único baseado na sua data de nascimento e nome completo.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <h3>Prático e Rápido</h3>
+                <p>Quiz de 5 minutos com insights acionáveis para sua vida.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💰</div>
+                <h3>Investimento Mínimo</h3>
+                <p>Relatório completo por apenas R$ 6,00. Transformação acessível!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="container">
+        <div class="cta-section">
+            <h2>Pronto para Revelar Seu Verdadeiro Potencial?</h2>
+            <p>Junte-se a milhares de pessoas que descobriram como os números podem transformar vidas.</p>
+            <a href="quiz.html" class="btn btn-primary">🚀 COMEÇAR AGORA - É GRATIS!</a>
+            <div style="margin-top: 15px; font-size: 14px; opacity: 0.8;">
+                ⚡ Teste rápido • 🔒 Confidencial • 💎 Garantia
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="container testimonials">
+        <h2>O Que Dizem Quem Já Fez</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <div class="testimonial-text">
+                    "Não acreditava que números poderiam dizer tanto! Revelou talentos que nem sabia que tinha."
+                </div>
+                <div class="testimonial-author">- Ana Paula, 28 anos</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-text">
+                    "A previsão foi incrivelmente precisa. Me ajudou a tomar decisões importantes no momento certo."
+                </div>
+                <div class="testimonial-author">- Ricardo, 35 anos</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-text">
+                    "Paguei os R$ 6,00 com ceticismo, mas valeu cada centavo! Transformou meus relacionamentos."
+                </div>
+                <div class="testimonial-author">- Mariana, 31 anos</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION - TOTALMENTE REFEITO -->
+    <section class="container faq-section" id="como-funciona">
+        <h2>Perguntas Frequentes</h2>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                Como funciona a numerologia?
+                <span>▼</span>
+            </div>
+            <div class="faq-answer">
+                A numerologia analisa padrões energéticos através da sua data de nascimento e nome completo para revelar talentos e caminhos de vida.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                Quanto tempo leva?
+                <span>▼</span>
+            </div>
+            <div class="faq-answer">
+                O quiz leva apenas 5 minutos! Você recebe a análise gratuita na hora e o relatório completo por R$ 6,00.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                É realmente gratuito?
+                <span>▼</span>
+            </div>
+            <div class="faq-answer">
+                Sim! A análise básica é gratuita. O relatório completo com detalhes e previsões é opcional por R$ 6,00.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                Como recebo os resultados?
+                <span>▼</span>
+            </div>
+            <div class="faq-answer">
+                Imediatamente na página após o quiz! Não precisa esperar por email - você vê tudo na hora.
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="container final-cta">
+        <h2>Não Deixe Seu Destino ao Acaso</h2>
+        <p>Descubra agora o que os números revelam sobre você.</p>
+        <a href="quiz.html" class="btn btn-primary">🔮 QUERO SABER MEU FUTURO</a>
+        <div style="margin-top: 15px; font-size: 14px; opacity: 0.7;">
+            🔒 100% confidencial • 💰 Garantia • 🎯 Precisão
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">🔮 Mapa Numerológico</div>
+            <div class="footer-links">
+                <a href="#">Início</a>
+                <a href="#como-funciona">Como Funciona</a>
+                <a href="politicas.html">Políticas</a>
+                <a href="mailto:contato@shineyourlife.shop">Contato</a>
+            </div>
+            <div class="footer-disclaimer">
+                Para fins de entretenimento e autoconhecimento. Não substitui acompanhamento profissional.
+                <br>&copy; 2024 Mapa Numerológico - shineyourlife.shop
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

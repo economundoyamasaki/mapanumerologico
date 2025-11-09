@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Seu Mapa Numerológico | Shine Your Life</title>
+    <style>
+        /* RESET E CONFIGURAÇÕES GLOBAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #8A2BE2, #4B0082);
+            color: white;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            padding: 0 15px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* HEADER FIXO - CORRIGIDO */
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .progress-container {
+            margin: 20px 0 10px 0;
+            padding: 0 15px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: #FF69B4;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        /* BARRA DE PROGRESSO FIXA ALTERNATIVA - PARA DESKTOP */
+        .floating-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(45, 27, 66, 0.95);
+            padding: 10px 0;
+            z-index: 1001;
+            display: none;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .floating-progress-content {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* QUIZ CONTAINER */
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px 20px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .question-counter {
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+
+        .question {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+
+        /* OPTIONS */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid transparent;
+            padding: 18px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .option.selected {
+            background: rgba(255, 105, 180, 0.3);
+            border-color: #FF69B4;
+            transform: translateY(-2px);
+        }
+
+        /* NAVIGATION */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 14px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-back {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-next {
+            background: #FF69B4;
+            color: white;
+        }
+
+        .btn-next:disabled {
+            background: rgba(255, 105, 180, 0.5);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-next:hover:not(:disabled) {
+            background: #ff4da6;
+            transform: translateY(-2px);
+        }
+
+        /* LOADING SCREEN */
+        .loading {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .loading-spinner {
+            font-size: 40px;
+            margin-bottom: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* PERSONAL INFO SCREEN */
+        .personal-info {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px 20px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #FF69B4;
+        }
+
+        /* RESPONSIVE - CORRIGIDO PARA DESKTOP */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 500px;
+            }
+            
+            .quiz-container {
+                padding: 40px 30px;
+            }
+            
+            .question {
+                font-size: 22px;
+            }
+            
+            .option {
+                padding: 20px;
+                font-size: 17px;
+            }
+
+            /* Mostrar barra flutuante no desktop */
+            .floating-progress {
+                display: block;
+            }
+
+            /* Ajustar padding do conteúdo para não ficar atrás da barra fixa */
+            body {
+                padding-top: 60px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 600px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- BARRA DE PROGRESSO FIXA PARA DESKTOP -->
+    <div class="floating-progress" id="floatingProgress">
+        <div class="floating-progress-content">
+            <div class="progress-bar">
+                <div class="progress" id="floatingProgressBar"></div>
+            </div>
+            <div class="progress-text" id="floatingProgressText">Pergunta 1 de 10</div>
+        </div>
+    </div>
+
+    <!-- HEADER ORIGINAL -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">🔮 Voltar</a>
+                <div class="progress-text">Seu Mapa Numerológico</div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div class="progress-text" id="progressText">Pergunta 1 de 10</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- QUIZ CONTAINER -->
+    <div class="container">
+        <div class="quiz-container" id="quizContainer">
+            <!-- Tela de informações pessoais -->
+            <div class="personal-info" id="personalInfoScreen">
+                <h2 style="text-align: center; margin-bottom: 25px;">📝 Suas Informações</h2>
+                
+                <div class="form-group">
+                    <label for="name">Seu Nome Completo</label>
+                    <input type="text" id="name" placeholder="Digite seu nome completo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Seu Melhor Email</label>
+                    <input type="email" id="email" placeholder="seu@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="birthdate">Data de Nascimento</label>
+                    <input type="date" id="birthdate" required>
+                </div>
+                
+                <button class="btn btn-next" onclick="startQuiz()" style="width: 100%; margin-top: 10px;">
+                    🚀 Começar Quiz
+                </button>
+            </div>
+
+            <!-- Tela do quiz (inicialmente escondida) -->
+            <div id="quizScreen" style="display: none;">
+                <div class="question-counter" id="questionCounter">Pergunta 1 de 10</div>
+                <div class="question" id="question"></div>
+                
+                <div class="options" id="options"></div>
+                
+                <div class="navigation">
+                    <button class="btn btn-back" onclick="previousQuestion()" id="backBtn" style="display: none;">
+                        ← Voltar
+                    </button>
+                    <button class="btn btn-next" onclick="nextQuestion()" id="nextBtn" disabled>
+                        Continuar →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tela de loading (inicialmente escondida) -->
+            <div class="loading" id="loadingScreen" style="display: none;">
+                <div class="loading-spinner">🔮</div>
+                <div class="loading-text">Calculando seu mapa numerológico...</div>
+                <div style="margin-top: 10px; font-size: 14px; opacity: 0.7;">
+                    Analisando seus números pessoais
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados do quiz
+        const quizQuestions = [
+            {
+                question: "Como você reage normalmente a situações inesperadas?",
+                options: [
+                    "Fico calmo(a) e analiso a situação antes de agir",
+                    "Sinto uma onda de emoções e reajo instintivamente", 
+                    "Procuro imediatamente ajuda ou opinião de outras pessoas",
+                    "Me isolo por um tempo para processar o que aconteceu"
+                ]
+            },
+            {
+                question: "O que mais valoriza em relacionamentos?",
+                options: [
+                    "Liberdade e independência mútua",
+                    "Comunicação aberta e diálogo constante",
+                    "Estabilidade e segurança emocional",
+                    "Aventura e novas experiências juntos"
+                ]
+            },
+            {
+                question: "Qual dessas frases mais combina com você?",
+                options: [
+                    "Gosto de liderar e tomar iniciativas",
+                    "Sou ótimo(a) em mediar conflitos e unir pessoas",
+                    "Adoro criar e expressar minhas ideias artisticamente", 
+                    "Valorizo muito a organização e planejamento"
+                ]
+            },
+            {
+                question: "Como você toma decisões importantes?",
+                options: [
+                    "Confio na minha intuição acima de tudo",
+                    "Analiso todos os prós e contras cuidadosamente",
+                    "Busco conselhos de pessoas que admiro",
+                    "Sigo meu coração, mesmo que pareça arriscado"
+                ]
+            },
+            {
+                question: "Qual é seu maior sonho atualmente?",
+                options: [
+                    "Crescer profissionalmente e alcançar sucesso",
+                    "Construir uma família e relacionamentos sólidos",
+                    "Viajar pelo mundo e ter muitas aventuras",
+                    "Desenvolver minha espiritualidade e autoconhecimento"
+                ]
+            },
+            {
+                question: "Como você lida com desafios no trabalho?",
+                options: [
+                    "Encaro como oportunidade para mostrar minha capacidade",
+                    "Procuro trabalhar em equipe para resolver juntos", 
+                    "Uso criatividade para encontrar soluções inovadoras",
+                    "Planejo cada passo cuidadosamente antes de agir"
+                ]
+            },
+            {
+                question: "O que te motiva a acordar todos os dias?",
+                options: [
+                    "A possibilidade de conquistar algo novo",
+                    "As pessoas que amo e me relaciono",
+                    "A curiosidade sobre o que o dia vai trazer",
+                    "A rotina e senso de dever cumprido"
+                ]
+            },
+            {
+                question: "Como você se vê daqui a 5 anos?",
+                options: [
+                    "Bem-sucedido(a) e reconhecido(a) profissionalmente",
+                    "Cercado(a) de pessoas que amo e que me amam",
+                    "Explorando novos lugares e culturas",
+                    "Mais sábio(a) e em paz comigo mesmo(a)"
+                ]
+            },
+            {
+                question: "Qual seu estilo de comunicação preferido?",
+                options: [
+                    "Direto e objetivo - vou direto ao ponto",
+                    "Diplomático - sempre penso no sentimento alheio",
+                    "Entusiasmado - gosto de contar histórias com emoção",
+                    "Analítico - explico todos os detalhes cuidadosamente"
+                ]
+            },
+            {
+                question: "O que faz você se sentir realizado(a)?",
+                options: [
+                    "Alcançar metas e objetivos que tracei",
+                    "Ver que fiz diferença na vida de alguém",
+                    "Experienciar coisas novas e expandir horizontes",
+                    "Ter uma vida equilibrada e harmoniosa"
+                ]
+            }
+        ];
+
+        // Variáveis do quiz
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let userData = {};
+
+        // Elementos DOM
+        const progress = document.getElementById('progress');
+        const progressText = document.getElementById('progressText');
+        const floatingProgress = document.getElementById('floatingProgress');
+        const floatingProgressBar = document.getElementById('floatingProgressBar');
+        const floatingProgressText = document.getElementById('floatingProgressText');
+        const questionElement = document.getElementById('question');
+        const optionsElement = document.getElementById('options');
+        const nextBtn = document.getElementById('nextBtn');
+        const backBtn = document.getElementById('backBtn');
+        const questionCounter = document.getElementById('questionCounter');
+        const personalInfoScreen = document.getElementById('personalInfoScreen');
+        const quizScreen = document.getElementById('quizScreen');
+        const loadingScreen = document.getElementById('loadingScreen');
+
+        // Iniciar quiz após dados pessoais
+        function startQuiz() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const birthdate = document.getElementById('birthdate').value;
+
+            if (!name || !email || !birthdate) {
+                alert('Por favor, preencha todas as informações!');
+                return;
+            }
+
+            userData = { name, email, birthdate };
+            personalInfoScreen.style.display = 'none';
+            quizScreen.style.display = 'block';
+            showQuestion();
+        }
+
+        // Mostrar pergunta atual
+        function showQuestion() {
+            const question = quizQuestions[currentQuestion];
+            questionElement.textContent = question.question;
+            optionsElement.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.textContent = option;
+                optionElement.onclick = () => selectOption(index);
+                optionsElement.appendChild(optionElement);
+            });
+
+            updateProgress();
+            updateNavigation();
+        }
+
+        // Selecionar opção
+        function selectOption(optionIndex) {
+            // Remover seleção anterior
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+            });
+
+            // Selecionar nova opção
+            document.querySelectorAll('.option')[optionIndex].classList.add('selected');
+            
+            userAnswers[currentQuestion] = optionIndex;
+            nextBtn.disabled = false;
+        }
+
+        // Atualizar progresso - AGORA ATUALIZA AMBAS AS BARRAS
+        function updateProgress() {
+            const progressPercentage = ((currentQuestion + 1) / quizQuestions.length) * 100;
+            
+            // Atualizar barra normal
+            progress.style.width = `${progressPercentage}%`;
+            progressText.textContent = `Pergunta ${currentQuestion + 1} de ${quizQuestions.length}`;
+            
+            // Atualizar barra flutuante (desktop)
+            floatingProgressBar.style.width = `${progressPercentage}%`;
+            floatingProgressText.textContent = `Pergunta ${currentQuestion + 1} de ${quizQuestions.length}`;
+            
+            questionCounter.textContent = `Pergunta ${currentQuestion + 1} de ${quizQuestions.length}`;
+        }
+
+        // Atualizar navegação
+        function updateNavigation() {
+            backBtn.style.display = currentQuestion > 0 ? 'block' : 'none';
+            nextBtn.textContent = currentQuestion === quizQuestions.length - 1 ? 'Ver Resultado →' : 'Continuar →';
+        }
+
+        // Próxima pergunta
+        function nextQuestion() {
+            if (currentQuestion < quizQuestions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+                nextBtn.disabled = true;
+            } else {
+                // Finalizar quiz
+                finishQuiz();
+            }
+        }
+
+        // Pergunta anterior
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+                nextBtn.disabled = false;
+                
+                // Restaurar seleção anterior se existir
+                if (userAnswers[currentQuestion] !== undefined) {
+                    document.querySelectorAll('.option')[userAnswers[currentQuestion]].classList.add('selected');
+                }
+            }
+        }
+
+        // Finalizar quiz
+        function finishQuiz() {
+            quizScreen.style.display = 'none';
+            loadingScreen.style.display = 'block';
+
+            // Simular cálculo do mapa numerológico
+            setTimeout(() => {
+                // Salvar dados no localStorage para usar na página de resultados
+                const quizData = {
+                    userData: userData,
+                    answers: userAnswers,
+                    timestamp: new Date().toISOString()
+                };
+                localStorage.setItem('numerologyQuizData', JSON.stringify(quizData));
+                
+                // Redirecionar para página de resultados
+                window.location.href = 'resultado.html';
+            }, 3000);
+        }
+
+        // Inicializar data de nascimento com data válida
+        document.addEventListener('DOMContentLoaded', function() {
+            const birthdateInput = document.getElementById('birthdate');
+            const today = new Date();
+            const maxDate = new Date(today.getFullYear() - 13, today.getMonth(), today.getDate());
+            birthdateInput.max = maxDate.toISOString().split('T')[0];
+            
+            // Data padrão: 25 anos atrás
+            const defaultDate = new Date(today.getFullYear() - 25, today.getMonth(), today.getDate());
+            birthdateInput.value = defaultDate.toISOString().split('T')[0];
+        });
+    </script>
+</body>
+</html>
